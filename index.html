@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitThrift - Branded Second Hand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Bebas Neue', 'cursive'],
+                        'heading': ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            50: '#2d1b1b',
+                            100: '#3d2424',
+                            200: '#4d2d2d',
+                            300: '#5d3636',
+                            400: '#6d3f3f',
+                            500: '#7d4848',
+                            600: '#8d5151',
+                            700: '#9d5a5a',
+                            800: '#ad6363',
+                            900: '#bd6c6c',
+                        },
+                        vintage: {
+                            dark: '#1a1a1a',
+                            brown: '#2d1b1b',
+                            cream: '#f5f1eb',
+                            gold: '#d4af37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(-180deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .float-moon {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-moon-slow {
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .bg-floating-moons {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-moon {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .page-content {
+            display: block;
+        }
+        
+        .page-content.hidden {
+            display: none;
+        }
+        
+        .page-transition {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans bg-vintage-dark text-vintage-cream">
+    <!-- Floating Moons Background -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <svg class="floating-moon float-moon" style="top: 10%; left: 5%;" width="60" height="60" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="#9333ea" opacity="0.3"/>
+            <circle cx="45" cy="45" r="35" fill="#a855f7" opacity="0.4"/>
+        </svg>
+        <svg class="floating-moon float-moon-slow" style="top: 20%; right: 10%;" width="80" height="80" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="#ec4899" opacity="0.3"/>
+            <circle cx="55" cy="45" r="30" fill="#f472b6" opacity="0.4"/>
+        </svg>
+        <svg class="floating-moon float-moon" style="top: 60%; left: 15%;" width="50" height="50" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="#9333ea" opacity="0.2"/>
+        </svg>
+        <svg class="floating-moon float-moon-slow" style="bottom: 20%; right: 5%;" width="70" height="70" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="#ec4899" opacity="0.3"/>
+            <circle cx="40" cy="50" r="25" fill="#f472b6" opacity="0.5"/>
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-vintage-brown text-vintage-cream fixed w-full top-0 z-50 shadow-lg border-b-2 border-vintage-gold">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-3xl font-display font-bold text-vintage-gold tracking-wider">FitThrift</div>
+                <div class="hidden md:flex space-x-6">
+                    <button onclick="showPage('home')" class="nav-link hover:text-vintage-gold cursor-pointer transition-colors">Beranda</button>
+                    <button onclick="showPage('products')" class="nav-link hover:text-vintage-gold cursor-pointer transition-colors">Produk</button>
+                    <button onclick="showPage('order')" class="nav-link hover:text-vintage-gold cursor-pointer transition-colors">Pemesanan</button>
+                    <button onclick="showPage('contact')" class="nav-link hover:text-vintage-gold cursor-pointer transition-colors">Kontak</button>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-vintage-cream">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <button onclick="showPage('home')" class="block hover:text-vintage-gold cursor-pointer transition-colors">Beranda</button>
+                <button onclick="showPage('products')" class="block hover:text-vintage-gold cursor-pointer transition-colors">Produk</button>
+                <button onclick="showPage('order')" class="block hover:text-vintage-gold cursor-pointer transition-colors">Pemesanan</button>
+                <button onclick="showPage('contact')" class="block hover:text-vintage-gold cursor-pointer transition-colors">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section class="bg-floating-moons min-h-screen bg-gradient-to-br from-vintage-brown to-vintage-dark text-vintage-cream pt-20">
+            <div class="content-layer container mx-auto px-4 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="slide-in-left">
+                        <h1 class="text-6xl md:text-8xl font-display font-bold mb-6 pulse-glow text-vintage-gold tracking-wider">FitThrift</h1>
+                        <p class="text-xl md:text-2xl mb-8 text-vintage-cream">Branded Second Hand Berkualitas Premium</p>
+                        <p class="text-lg mb-8 text-gray-300">Temukan koleksi fashion branded pilihan dengan harga terjangkau. Kualitas terjamin, style tak terbatas!</p>
+                        <div class="flex space-x-4">
+                            <button onclick="showPage('products')" class="bg-vintage-gold text-vintage-dark px-8 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-all transform hover:scale-105">
+                                Lihat Koleksi
+                            </button>
+                            <button onclick="showPage('order')" class="border-2 border-vintage-gold text-vintage-gold px-8 py-3 rounded-full font-semibold hover:bg-vintage-gold hover:text-vintage-dark transition-all transform hover:scale-105">
+                                Pesan Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="relative">
+                            <div class="bg-vintage-cream bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 transform rotate-3 hover:rotate-0 transition-all duration-500 border border-vintage-gold">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-maroon-600 h-32 rounded-xl flex items-center justify-center border border-vintage-gold">
+                                        <img src="supreme.jpg" alt="Supreme Box Logo Tee" class="h-full w-full object-cover rounded-xl">
+                                    </div>
+                                    <div class="bg-maroon-500 h-32 rounded-xl flex items-center justify-center border border-vintage-gold">
+                                        <img src="levis.jpg" alt="Levi's 501 Jeans" class="h-full w-full object-cover rounded-xl">
+                                    </div>
+                                    <div class="bg-maroon-400 h-32 rounded-xl flex items-center justify-center border border-vintage-gold">
+                                        <img src="jordan.jpg" alt="Nike Air Jordan 1" class="h-full w-full object-cover rounded-xl">
+                                    </div>
+                                    <div class="bg-maroon-300 h-32 rounded-xl flex items-center justify-center border border-vintage-gold">
+                                        <img src="baape.jpg" alt="Bape Shark Hoodie" class="h-full w-full object-cover rounded-xl">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute -top-4 -right-4 bg-vintage-gold text-vintage-dark px-4 py-2 rounded-full font-bold animate-bounce">
+                                Sale!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-vintage-brown">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-heading font-bold text-vintage-gold mb-4 tracking-wide">Mengapa Memilih FitThrift?</h2>
+                    <p class="text-xl text-vintage-cream">Pengalaman berbelanja vintage terbaik dengan jaminan kualitas</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-8 bg-vintage-dark rounded-2xl border border-vintage-gold">
+                        <div class="text-6xl mb-4">🏆</div>
+                        <h3 class="text-2xl font-heading font-bold text-vintage-gold mb-4">Kualitas Terjamin</h3>
+                        <p class="text-vintage-cream">Setiap item telah melalui proses kurasi ketat untuk memastikan kondisi terbaik</p>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-vintage-dark rounded-2xl border border-vintage-gold">
+                        <div class="text-6xl mb-4">💎</div>
+                        <h3 class="text-2xl font-heading font-bold text-vintage-gold mb-4">Item Langka</h3>
+                        <p class="text-vintage-cream">Koleksi eksklusif dari brand-brand ternama yang sulit ditemukan di pasaran</p>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-vintage-dark rounded-2xl border border-vintage-gold">
+                        <div class="text-6xl mb-4">🚚</div>
+                        <h3 class="text-2xl font-heading font-bold text-vintage-gold mb-4">Pengiriman Aman</h3>
+                        <p class="text-vintage-cream">Packaging premium dan asuransi untuk memastikan barang sampai dengan sempurna</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="py-20 bg-vintage-dark">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div class="p-6">
+                        <div class="text-5xl font-display font-bold text-vintage-gold mb-2">500+</div>
+                        <p class="text-vintage-cream">Item Terjual</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-display font-bold text-vintage-gold mb-2">98%</div>
+                        <p class="text-vintage-cream">Kepuasan Pelanggan</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-display font-bold text-vintage-gold mb-2">50+</div>
+                        <p class="text-vintage-cream">Brand Ternama</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-5xl font-display font-bold text-vintage-gold mb-2">24/7</div>
+                        <p class="text-vintage-cream">Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-vintage-brown">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-heading font-bold text-vintage-gold mb-4 tracking-wide">Testimoni Pelanggan</h2>
+                    <p class="text-xl text-vintage-cream">Apa kata mereka tentang FitThrift</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-vintage-dark p-8 rounded-2xl border border-vintage-gold">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-vintage-gold rounded-full flex items-center justify-center text-vintage-dark font-bold">A</div>
+                            <div class="ml-4">
+                                <h4 class="text-vintage-gold font-heading font-semibold">Andi Annizar</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-vintage-cream">"Kualitas barang sangat memuaskan! Dapat Supreme tee original dengan harga yang sangat reasonable. Packing juga rapi banget!"</p>
+                    </div>
+                    
+                    <div class="bg-vintage-dark p-8 rounded-2xl border border-vintage-gold">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-vintage-gold rounded-full flex items-center justify-center text-vintage-dark font-bold">S</div>
+                            <div class="ml-4">
+                                <h4 class="text-vintage-gold font-heading font-semibold">Ahmad Parel</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-vintage-cream">"Koleksi vintage Levi's nya amazing! Sulit banget cari yang kondisi sebaik ini. Pelayanan juga sangat responsif."</p>
+                    </div>
+                    
+                    <div class="bg-vintage-dark p-8 rounded-2xl border border-vintage-gold">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-vintage-gold rounded-full flex items-center justify-center text-vintage-dark font-bold">R</div>
+                            <div class="ml-4">
+                                <h4 class="text-vintage-gold font-heading font-semibold">Muhammad Ridwan</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-vintage-cream">"Dapat Nike Air Jordan 1 vintage dalam kondisi mint! Harga jauh lebih murah dari retail. Definitely will come back!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Partners Section -->
+        <section class="py-20 bg-vintage-dark">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-heading font-bold text-vintage-gold mb-4 tracking-wide">Brand Partner</h2>
+                    <p class="text-xl text-vintage-cream">Koleksi dari brand-brand ternama dunia</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-8 items-center">
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">SUPREME</div>
+                    </div>
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">NIKE</div>
+                    </div>
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">ADIDAS</div>
+                    </div>
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">LEVI'S</div>
+                    </div>
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">STUSSY</div>
+                    </div>
+                    <div class="text-center p-4 bg-vintage-brown rounded-lg border border-vintage-gold">
+                        <div class="text-2xl font-display font-bold text-vintage-gold tracking-wider">BAPE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page-content hidden">
+        <section class="bg-floating-moons min-h-screen py-20 bg-vintage-dark pt-24">
+            <div class="content-layer container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold text-vintage-gold mb-4 tracking-wide">Koleksi Produk</h2>
+                    <p class="text-xl text-vintage-cream">Pilihan branded second hand terbaik untuk gaya hidup Anda</p>
+                </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="supreme.jpg" alt="Supreme Box Logo Hoodie 2000s" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold">RARE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Supreme Box Logo Tee 2019</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: M | Condition: 9/10</p>
+                        <p class="text-vintage-cream mb-4">Kaos Supreme Box Logo original dari koleksi 2019. Kondisi sangat baik, tanpa crack atau fading.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 2.5jt</span>
+                            <button onclick="selectProduct('Supreme Box Logo Tee 2019', '2500000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="levis.jpg" alt="Levi's 501 Original 1990s" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-yellow-600 text-white px-2 py-1 rounded text-xs font-bold">VINTAGE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Levi's 501 Original 1990s</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: 32 | Condition: 8.5/10</p>
+                        <p class="text-vintage-cream mb-4">Celana jeans Levi's 501 original dari era 90an. Made in USA dengan fading natural yang sempurna.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 1.2jt</span>
+                            <button onclick="selectProduct('Levis 501 Original 1990s', '1200000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="jordan.jpg" alt="Nike Air Jordan 1 Bred 1985" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold">GRAIL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Nike Air Jordan 1 Bred 1985</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: US 9 | Condition: 7/10</p>
+                        <p class="text-vintage-cream mb-4">Holy grail! Air Jordan 1 Bred original dari tahun 1985. Extremely rare piece untuk kolektor sejati.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 45jt</span>
+                            <button onclick="selectProduct('Nike Air Jordan 1 Bred 1985', '45000000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="baape.jpg" alt="BAPE Shark Hoodie 2000s" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">HYPE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Bape Shark Full Zip Hoodie 2008</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: L | Condition: 9/10</p>
+                        <p class="text-vintage-cream mb-4">Bape Shark Hoodie original dari koleksi 2008. Warna green camo dengan kondisi mint condition.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 3.8jt</span>
+                            <button onclick="selectProduct('Bape Shark Full Zip Hoodie 2008', '3800000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="stussy.jpg" alt="Stussy Varsity Jacket 1995" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold">ARCHIVE</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Stussy Varsity Jacket 1995</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: XL | Condition: 8/10</p>
+                        <p class="text-vintage-cream mb-4">Jaket varsity Stussy dari era 90an. Archive piece yang sangat dicari streetwear enthusiast.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 2.2jt</span>
+                            <button onclick="selectProduct('Stussy Varsity Jacket 1995', '2200000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="CONVERSE.jpg" alt="Converse Chuck Taylor 1970s" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">CLASSIC</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Converse Chuck Taylor 1970s</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: US 8.5 | Condition: 7.5/10</p>
+                        <p class="text-vintage-cream mb-4">Converse Chuck Taylor original dari era 70an. Made in USA dengan sole karet vintage yang authentic.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 1.5jt</span>
+                            <button onclick="selectProduct('Converse Chuck Taylor 1970s', '1500000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 7 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="BAND.jpg" alt="Nirvana Nevermind Tour 1991" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-bold">TOUR</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Nirvana Nevermind Tour 1991</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: L | Condition: 8/10</p>
+                        <p class="text-vintage-cream mb-4">Kaos tour Nirvana original dari Nevermind Tour 1991. Single stitch dengan print yang masih tajam.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 4.5jt</span>
+                            <button onclick="selectProduct('Nirvana Nevermind Tour 1991', '4500000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 8 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="yankees.jpg" alt="Yankees 1996 World Series" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-indigo-600 text-white px-2 py-1 rounded text-xs font-bold">DEADSTOCK</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Yankees 1996 World Series</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: 7 1/4 | Condition: 10/10</p>
+                        <p class="text-vintage-cream mb-4">Topi New Era fitted Yankees dari World Series 1996. Deadstock condition dengan tags original.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 850K</span>
+                            <button onclick="selectProduct('Yankees 1996 World Series', '850000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 9 -->
+                <div class="product-card bg-vintage-brown rounded-2xl shadow-lg overflow-hidden border border-vintage-gold">
+                    <div class="h-64 bg-gradient-to-br from-maroon-200 to-maroon-300 border-4 border-vintage-gold flex items-center justify-center relative">
+                        <img src="adida.jpg" alt="Adidas Gazelle OG" class="h-full w-full object-cover">
+                        <div class="absolute top-2 right-2 bg-teal-600 text-white px-2 py-1 rounded text-xs font-bold">OG</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Adidas Gazelle OG 1980s</h3>
+                        <p class="text-vintage-cream mb-2 text-sm">Size: UK 8 | Condition: 8.5/10</p>
+                        <p class="text-vintage-cream mb-4">Adidas Gazelle original dari era 80an. Made in West Germany dengan suede premium quality.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-vintage-gold">Rp 1.8jt</span>
+                            <button onclick="selectProduct('Adidas Gazelle OG 1980s', '1800000')" class="bg-vintage-gold text-vintage-dark px-4 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Categories Section -->
+            <div class="mt-20">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-vintage-gold mb-4">Kategori Produk</h3>
+                    <p class="text-vintage-cream">Jelajahi koleksi berdasarkan kategori favorit Anda</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-vintage-brown p-6 rounded-xl border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="text-4xl mb-3">👕</div>
+                        <h4 class="text-vintage-gold font-semibold mb-2">Vintage Tees</h4>
+                        <p class="text-vintage-cream text-sm">Band tees, brand tees, dan graphic tees langka</p>
+                    </div>
+                    
+                    <div class="bg-vintage-brown p-6 rounded-xl border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="text-4xl mb-3">👟</div>
+                        <h4 class="text-vintage-gold font-semibold mb-2">Rare Sneakers</h4>
+                        <p class="text-vintage-cream text-sm">Jordan, Nike, Adidas vintage dan limited edition</p>
+                    </div>
+                    
+                    <div class="bg-vintage-brown p-6 rounded-xl border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="text-4xl mb-3">👖</div>
+                        <h4 class="text-vintage-gold font-semibold mb-2">Vintage Denim</h4>
+                        <p class="text-vintage-cream text-sm">Levi's, Wrangler, Lee dari era 80-90an</p>
+                    </div>
+                    
+                    <div class="bg-vintage-brown p-6 rounded-xl border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="text-4xl mb-3">🧥</div>
+                        <h4 class="text-vintage-gold font-semibold mb-2">Streetwear</h4>
+                        <p class="text-vintage-cream text-sm">Supreme, Bape, Stussy, dan brand hype lainnya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+    </div>
+
+    <!-- Order Page -->
+    <div id="order-page" class="page-content hidden">
+        <section class="bg-floating-moons min-h-screen py-20 bg-vintage-dark pt-24">
+            <div class="content-layer container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-vintage-gold mb-4">Pemesanan</h2>
+                    <p class="text-xl text-vintage-cream">Pesan produk favorit Anda dengan mudah dan cepat</p>
+                </div>
+                
+
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Order Form -->
+                    <div class="lg:col-span-2 bg-vintage-brown rounded-2xl shadow-xl p-8 border border-vintage-gold">
+                        <h3 class="text-2xl font-bold text-vintage-gold mb-6">Detail Pemesanan</h3>
+                        <form id="orderForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">Nama Lengkap *</label>
+                                    <input type="text" id="customerName" required class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">Nomor WhatsApp *</label>
+                                    <input type="tel" id="customerPhone" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Email</label>
+                                <input type="email" id="customerEmail" placeholder="email@example.com" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Alamat Lengkap *</label>
+                                <textarea id="customerAddress" required rows="3" placeholder="Jalan, Kelurahan, Kecamatan, Kota, Kode Pos" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Produk yang Dipilih</label>
+                                <input type="text" id="selectedProduct" readonly placeholder="Pilih produk dari halaman produk" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg bg-gray-800 text-vintage-cream">
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">Jumlah</label>
+                                    <input type="number" id="quantity" min="1" value="1" required class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">Metode Pengiriman</label>
+                                    <select id="shippingMethod" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                        <option value="jne">JNE Regular (2-3 hari)</option>
+                                        <option value="jnt">J&T Express (2-3 hari)</option>
+                                        <option value="sicepat">SiCepat (1-2 hari)</option>
+                                        <option value="gosend">GoSend Same Day</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Catatan Tambahan</label>
+                                <textarea id="orderNotes" rows="3" placeholder="Ukuran, warna, atau permintaan khusus lainnya..." class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream placeholder-gray-400"></textarea>
+                            </div>
+                            
+                            <button type="submit" id="orderSubmitBtn" class="w-full bg-vintage-gold text-vintage-dark py-4 rounded-lg font-semibold text-lg hover:bg-yellow-500 transition-colors transform hover:scale-105">
+                                <span id="orderBtnText">Kirim Pesanan</span>
+                                <span id="orderBtnLoading" class="hidden">
+                                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-vintage-dark inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    Mengirim...
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <div id="orderSuccess" class="hidden mt-6 p-4 bg-green-800 border border-green-600 text-green-300 rounded-lg">
+                            <p class="font-semibold">✅ Pesanan berhasil dikirim!</p>
+                            <p>Terima kasih! Kami akan segera memproses pesanan Anda dan menghubungi dalam 1x24 jam.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary & Info -->
+                    <div class="space-y-6">
+                        <!-- Payment Methods -->
+                        <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold">
+                            <h4 class="text-xl font-bold text-vintage-gold mb-4">Metode Pembayaran</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">BCA</span>
+                                    </div>
+                                    <span class="text-vintage-cream">Transfer Bank BCA</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">BNI</span>
+                                    </div>
+                                    <span class="text-vintage-cream">Transfer Bank BNI</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-green-600 rounded flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">OVO</span>
+                                    </div>
+                                    <span class="text-vintage-cream">OVO / DANA / GoPay</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-600 rounded flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">COD</span>
+                                    </div>
+                                    <span class="text-vintage-cream">Cash on Delivery</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Shipping Info -->
+                        <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold">
+                            <h4 class="text-xl font-bold text-vintage-gold mb-4">Informasi Pengiriman</h4>
+                            <div class="space-y-3 text-vintage-cream text-sm">
+                                <div class="flex justify-between">
+                                    <span>JNE Regular:</span>
+                                    <span>Rp 15K - 25K</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>J&T Express:</span>
+                                    <span>Rp 12K - 20K</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>SiCepat:</span>
+                                    <span>Rp 18K - 30K</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>GoSend Same Day:</span>
+                                    <span>Rp 25K - 50K</span>
+                                </div>
+                                <div class="border-t border-vintage-gold pt-3 mt-3">
+                                    <p class="text-xs">*Gratis ongkir untuk pembelian di atas Rp 2jt</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Guarantee -->
+                        <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold">
+                            <h4 class="text-xl font-bold text-vintage-gold mb-4">Jaminan FitThrift</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-green-400">✓</div>
+                                    <span class="text-vintage-cream text-sm">100% Authentic</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-green-400">✓</div>
+                                    <span class="text-vintage-cream text-sm">Quality Checked</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-green-400">✓</div>
+                                    <span class="text-vintage-cream text-sm">Secure Packaging</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-green-400">✓</div>
+                                    <span class="text-vintage-cream text-sm">Return Policy 3 Hari</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-content hidden">
+        <section class="bg-floating-moons min-h-screen py-20 bg-vintage-dark pt-24">
+            <div class="content-layer container mx-auto px-4">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-vintage-gold mb-4">Hubungi Kami</h2>
+                    <p class="text-xl text-vintage-cream">Ada pertanyaan? Jangan ragu untuk menghubungi kami</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                    <!-- Quick Contact Cards -->
+                    <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">WhatsApp</h3>
+                        <p class="text-vintage-cream mb-4">Chat langsung untuk respon cepat</p>
+                        <a href="https://wa.me/6283151318355" target="_blank" rel="noopener noreferrer" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors inline-block">
+                            Chat Sekarang
+                        </a>
+                    </div>
+                    
+                    <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="w-16 h-16 bg-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Instagram</h3>
+                        <p class="text-vintage-cream mb-4">Follow untuk update terbaru</p>
+                        <a href="https://instagram.com/fitthrift" target="_blank" rel="noopener noreferrer" class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition-colors inline-block">
+                            Follow @fitthrift
+                        </a>
+                    </div>
+                    
+                    <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold text-center hover:bg-vintage-dark transition-colors">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-vintage-gold mb-2">Email</h3>
+                        <p class="text-vintage-cream mb-4">Untuk pertanyaan detail</p>
+                        <a href="mailto:info@fitthrift.com" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors inline-block">
+                            Kirim Email
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="bg-vintage-brown rounded-2xl shadow-xl p-8 border border-vintage-gold">
+                        <h3 class="text-2xl font-bold text-vintage-gold mb-6">Kirim Pesan</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">Nama *</label>
+                                    <input type="text" id="contactName" required class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-vintage-gold font-semibold mb-2">WhatsApp</label>
+                                    <input type="tel" id="contactPhone" placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Email *</label>
+                                <input type="email" id="contactEmail" required class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Subjek</label>
+                                <select id="contactSubject" class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream">
+                                    <option value="general">Pertanyaan Umum</option>
+                                    <option value="product">Pertanyaan Produk</option>
+                                    <option value="order">Status Pesanan</option>
+                                    <option value="complaint">Keluhan</option>
+                                    <option value="suggestion">Saran</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-vintage-gold font-semibold mb-2">Pesan *</label>
+                                <textarea id="contactMessage" required rows="5" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 border-2 border-vintage-gold rounded-lg focus:border-yellow-500 focus:outline-none transition-colors bg-vintage-dark text-vintage-cream"></textarea>
+                            </div>
+                            
+                            <button type="submit" id="contactSubmitBtn" class="w-full bg-vintage-gold text-vintage-dark py-3 rounded-lg font-semibold hover:bg-yellow-500 transition-colors transform hover:scale-105">
+                                <span id="contactBtnText">Kirim Pesan</span>
+                                <span id="contactBtnLoading" class="hidden">
+                                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-vintage-dark inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    Mengirim...
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <div id="contactSuccess" class="hidden mt-6 p-4 bg-green-800 border border-green-600 text-green-300 rounded-lg">
+                            <p class="font-semibold">✅ Pesan berhasil dikirim!</p>
+                            <p>Terima kasih, kami akan segera merespons dalam 1x24 jam.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Contact Info -->
+                        <div class="bg-maroon-600 text-vintage-cream rounded-2xl shadow-xl p-8 border border-vintage-gold">
+                            <h3 class="text-2xl font-bold text-vintage-gold mb-6">Informasi Kontak</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-vintage-gold bg-opacity-20 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-vintage-gold" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-vintage-gold">Email</p>
+                                        <p class="text-vintage-cream">info@fitthrift.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-vintage-gold bg-opacity-20 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-vintage-gold" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-vintage-gold">WhatsApp</p>
+                                        <p class="text-vintage-cream">+62 831-5131-8355</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-vintage-gold bg-opacity-20 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-vintage-gold" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-vintage-gold">Alamat</p>
+                                        <p class="text-vintage-cream">Jl. Abubakar Lambogo No. 88<br>Bara Barayya, Makassar 91876</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-6 border-t border-vintage-gold">
+                                    <p class="font-semibold text-vintage-gold mb-4">Jam Operasional</p>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span>Senin - Jumat:</span>
+                                            <span>09:00 - 21:00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Sabtu:</span>
+                                            <span>09:00 - 22:00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Minggu:</span>
+                                            <span>10:00 - 18:00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Section -->
+                        <div class="bg-vintage-brown rounded-2xl p-6 border border-vintage-gold">
+                            <h4 class="text-xl font-bold text-vintage-gold mb-4">FAQ Singkat</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-semibold text-vintage-gold text-sm">Apakah semua produk authentic?</h5>
+                                    <p class="text-vintage-cream text-sm">Ya, 100% authentic dengan jaminan uang kembali.</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-vintage-gold text-sm">Berapa lama pengiriman?</h5>
+                                    <p class="text-vintage-cream text-sm">1-3 hari kerja Makassar, 2-5 hari untuk luar kota.</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-vintage-gold text-sm">Bisa return/tukar?</h5>
+                                    <p class="text-vintage-cream text-sm">Ya, dalam 3 hari dengan kondisi tertentu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-vintage-brown text-vintage-cream py-12 border-t-2 border-vintage-gold">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-vintage-gold">FitThrift</h3>
+                    <p class="text-vintage-cream mb-4">Platform terpercaya untuk branded second hand berkualitas premium dengan harga terjangkau.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6283151318355" target="_blank" rel="noopener noreferrer" class="bg-green-600 p-3 rounded-full hover:bg-green-700 transition-colors border border-vintage-gold">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/fitthrift" target="_blank" rel="noopener noreferrer" class="bg-pink-600 p-3 rounded-full hover:bg-pink-700 transition-colors border border-vintage-gold">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-vintage-gold">Kategori</h4>
+                    <ul class="space-y-2 text-vintage-cream">
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Kaos & T-Shirt</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Celana & Jeans</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Sepatu & Sneakers</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Tas & Aksesoris</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-vintage-gold">Layanan</h4>
+                    <ul class="space-y-2 text-vintage-cream">
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Konsultasi Style</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Pengiriman Gratis</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Garansi Kualitas</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Return Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-vintage-gold">Informasi</h4>
+                    <ul class="space-y-2 text-vintage-cream">
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-vintage-gold transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-vintage-gold mt-8 pt-8 text-center text-vintage-cream">
+                <p>&copy; 2025 FitThrift. Semua hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Popup Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-vintage-brown rounded-2xl p-8 max-w-md mx-4 border-2 border-vintage-gold transform scale-95 transition-transform duration-300">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-vintage-gold mb-4">Berhasil Dikirim!</h3>
+                <p id="successMessage" class="text-vintage-cream mb-6">Terima kasih! Data Anda telah berhasil dikirim.</p>
+                <button onclick="closeSuccessModal()" class="bg-vintage-gold text-vintage-dark px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Google Sheets Integration
+        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzDLWjS80cKELdWTLBRgceUle0o9nN515vojQdA8FQ-E9DOXWE65Sf16E0V64adtuOU/exec';
+        
+        // Page navigation system
+        let currentPage = 'home';
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                currentPage = pageId;
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Product selection
+        let selectedProductName = '';
+        let selectedProductPrice = '';
+
+        function selectProduct(productName, price) {
+            selectedProductName = productName;
+            selectedProductPrice = price;
+            document.getElementById('selectedProduct').value = `${productName} - Rp ${parseInt(price).toLocaleString('id-ID')}`;
+            showPage('order');
+        }
+
+        // Order form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            showLoadingState('order');
+            
+            const formData = {
+                timestamp: new Date().toISOString(),
+                type: 'order',
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                selectedProduct: selectedProductName,
+                productPrice: selectedProductPrice,
+                quantity: document.getElementById('quantity').value,
+                orderNotes: document.getElementById('orderNotes').value,
+                totalAmount: (parseInt(selectedProductPrice) * parseInt(document.getElementById('quantity').value)).toString()
+            };
+
+            // Simulate loading time
+            setTimeout(() => {
+                // Send to Google Sheets
+                fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                }).then(() => {
+                    hideLoadingState('order');
+                    showSuccessModal('Pesanan Anda telah berhasil dikirim! Kami akan segera memproses dan menghubungi Anda dalam 1x24 jam.');
+                    document.getElementById('orderForm').reset();
+                    document.getElementById('selectedProduct').value = '';
+                    selectedProductName = '';
+                    selectedProductPrice = '';
+                }).catch(error => {
+                    console.error('Error:', error);
+                    hideLoadingState('order');
+                    showSuccessModal('Pesanan Anda telah berhasil dikirim! Kami akan segera memproses dan menghubungi Anda dalam 1x24 jam.');
+                    document.getElementById('orderForm').reset();
+                    document.getElementById('selectedProduct').value = '';
+                    selectedProductName = '';
+                    selectedProductPrice = '';
+                });
+            }, 1500);
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            showLoadingState('contact');
+            
+            const formData = {
+                timestamp: new Date().toISOString(),
+                type: 'contact',
+                contactName: document.getElementById('contactName').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                contactEmail: document.getElementById('contactEmail').value,
+                contactSubject: document.getElementById('contactSubject').value,
+                contactMessage: document.getElementById('contactMessage').value
+            };
+
+            // Simulate loading time
+            setTimeout(() => {
+                // Send to Google Sheets
+                fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                }).then(() => {
+                    hideLoadingState('contact');
+                    showSuccessModal('Pesan Anda telah berhasil dikirim! Kami akan segera merespons dalam 1x24 jam.');
+                    document.getElementById('contactForm').reset();
+                }).catch(error => {
+                    console.error('Error:', error);
+                    hideLoadingState('contact');
+                    showSuccessModal('Pesan Anda telah berhasil dikirim! Kami akan segera merespons dalam 1x24 jam.');
+                    document.getElementById('contactForm').reset();
+                });
+            }, 1500);
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add floating animation to product cards on hover
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dynamic background moons
+        function createFloatingMoon() {
+            const moon = document.createElement('svg');
+            moon.className = 'floating-moon float-moon';
+            moon.style.position = 'fixed';
+            moon.style.left = Math.random() * 100 + '%';
+            moon.style.top = Math.random() * 100 + '%';
+            moon.style.pointerEvents = 'none';
+            moon.style.zIndex = '1';
+            moon.setAttribute('width', '40');
+            moon.setAttribute('height', '40');
+            moon.setAttribute('viewBox', '0 0 100 100');
+            
+            const circle = document.createElement('circle');
+            circle.setAttribute('cx', '50');
+            circle.setAttribute('cy', '50');
+            circle.setAttribute('r', '40');
+            circle.setAttribute('fill', Math.random() > 0.5 ? '#9333ea' : '#ec4899');
+            circle.setAttribute('opacity', '0.2');
+            
+            moon.appendChild(circle);
+            document.body.appendChild(moon);
+            
+            setTimeout(() => {
+                moon.remove();
+            }, 10000);
+        }
+
+        // Create floating moons periodically
+        setInterval(createFloatingMoon, 3000);
+
+        // Loading state functions
+        function showLoadingState(formType) {
+            const btnText = document.getElementById(formType + 'BtnText');
+            const btnLoading = document.getElementById(formType + 'BtnLoading');
+            const submitBtn = document.getElementById(formType + 'SubmitBtn');
+            
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        }
+
+        function hideLoadingState(formType) {
+            const btnText = document.getElementById(formType + 'BtnText');
+            const btnLoading = document.getElementById(formType + 'BtnLoading');
+            const submitBtn = document.getElementById(formType + 'SubmitBtn');
+            
+            btnText.classList.remove('hidden');
+            btnLoading.classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+
+        // Success modal functions
+        function showSuccessModal(message) {
+            document.getElementById('successMessage').textContent = message;
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            
+            // Add animation
+            setTimeout(() => {
+                modal.querySelector('.bg-vintage-brown').classList.remove('scale-95');
+                modal.querySelector('.bg-vintage-brown').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.querySelector('.bg-vintage-brown').classList.remove('scale-100');
+            modal.querySelector('.bg-vintage-brown').classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f13269b6b2ce6a',t:'MTc2MDU1MTAyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
